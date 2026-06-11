@@ -56,15 +56,10 @@ class AuthController {
 
     async getMainPage (req, res) {
         try {
-            const token = req.cookies.token;
 
-            if (!token) {
-                return res.redirect('/login');
-            }
+            const UserId = req.user.id;
 
-            const decoded = jwt.verify(token, '1111');
-
-            const user = await req.app.locals.services.auth.getMainPage(decoded.id);
+            const user = await req.app.locals.services.auth.getMainPage(UserId);
             res.render('index', { user, posts : [1,2,3,4] });
         } catch (error) {
             res.status(400).set({
@@ -73,9 +68,26 @@ class AuthController {
         }
     }
 
+    async authMe(req, res) {
+        try {
+            const userId = req.user.id;
+
+            const user = await req.app.locals.services.auth.authMe(userId);
+            res.json(user);
+        } catch (error) {
+            res.status(400).json({ "message" : error.message });
+        }
+    }
+
     async logout(req, res) {
-        res.clearCookie('token');
-        res.redirect('/login');
+        try {
+            res.clearCookie('token');
+            res.redirect('/login');
+        } catch (error) {
+            res.status(400).set({
+                'content-type' : 'application/json'
+            }).json({ "message" : error.message })
+        }
     }
 }
 

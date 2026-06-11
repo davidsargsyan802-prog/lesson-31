@@ -16,6 +16,9 @@ router.get('/login', auth.getLoginPage);
 /* POST login info. */
 router.post('/login', auth.PostLoginInfo);
 
+/* GET authMe variant. */
+// router.get('/authme', checkAuth, auth.authMe);
+
 /* POST logout */
 router.post('/logout', auth.logout);
 

@@ -1,8 +1,7 @@
 const jwt = require('jsonwebtoken');
 
-function IsThere(req, res, next) {
+function IsThere(req, res, next) {    
     if (!req.cookies) {
-        console.error("CRITICAL ERROR: cookieParser is not included in app.js!");
         return res.redirect('/reg');
     }
 

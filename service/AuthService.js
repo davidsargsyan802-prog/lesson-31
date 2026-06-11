@@ -15,6 +15,7 @@ class AuthService {
 
     async PostLoginInfo(body) {
         const findUser = await this.model.users.findOne({ email : body.email });
+        
         if (!findUser) {
             throw new Error("invalid email or password.");
         }
@@ -25,11 +26,17 @@ class AuthService {
         }
 
         const token = jwt.sign({ id : findUser._id }, '1111', { expiresIn : '1d' });
-        return { token, user : findUser }
+
+        return { token };
     }
 
     async getMainPage(Uid) {
         const user = await this.model.users.findById(Uid);
+        return user;
+    }
+
+    async authMe(id) {
+        const user = await this.model.users.findById(id);
         return user;
     }
 }
