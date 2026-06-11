@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+
+<main class="home-page">
+    
+    <header class="app-bar">
+        <span class="logo">MyDashboard</span>
+        <form action="/logout" method="POST" class="logout-form">
+            <button type="submit" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </form>
+    </header>
+
+    <div class="dashboard-content">
+        <section class="user-card">
+            <div class="avatar">
+                <%= user.name.charAt(0).toUpperCase() %>
+            </div>
+            <div class="user-details">
+                <h1><%= user.name %></h1>
+                <p class="email"><%= user.email %></p>
+            </div>
+        </section>
+
+        <section class="posts-section">
+            <h2>Recent Posts</h2>
+
+            <% if (!posts || posts.length === 0) { %>
+                <div class="empty-posts">
+                    <i class="far fa-folder-open empty-icon"></i>
+                    <p>No posts available yet.</p>
+                </div>
+            <% } else { %>
+                <div class="posts-grid">
+                    <% posts.forEach(post => { %>
+                        <article class="post-card">
+                            <h3><%= post.title %></h3>
+                            <p class="post-text"><%= post.content %></p>
+                            <div class="post-footer">
+                                <span class="views">
+                                    <i class="far fa-eye"></i> <%= post.views || 0 %> views
+                                </span>
+                            </div>
+                        </article>
+                    <% }) %>
+                </div>
+            <% } %>
+        </section>
+    </div>
+
+</main>
+</body>
+</html>
