@@ -16,8 +16,11 @@ class AuthController {
         try {
             const UInfo = await req.app.locals.services.auth.PostRegInfo(req.body);
 
-            res.cookie('token', UInfo, {
-                httpOnly: true
+            res.cookie('token', UInfo.token, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'lax',
+                maxAge: 24 * 60 * 60 * 1000
             });
 
             res.redirect('/login');
@@ -43,7 +46,10 @@ class AuthController {
             const UInfo = await req.app.locals.services.auth.PostLoginInfo(req.body);
 
             res.cookie('token', UInfo.token, {
-                httpOnly: true
+                httpOnly: true,
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'lax',
+                maxAge: 24 * 60 * 60 * 1000
             });
 
             res.redirect('/')
@@ -60,7 +66,9 @@ class AuthController {
             const UserId = req.user.id;
 
             const user = await req.app.locals.services.auth.getMainPage(UserId);
-            res.render('index', { user, posts : [1,2,3,4] });
+            const posts = await req.app.locals.services.posts.getPosts();
+
+            res.render('index', { user, posts });
         } catch (error) {
             res.status(400).set({
                 'content-type' : 'application/json'

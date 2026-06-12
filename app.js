@@ -10,16 +10,20 @@ const AuthService = require('./service/AuthService');
 const UserModel = require('./model/UserModel');
 
 const mongoose = require('mongoose');
+const { PostModel } = require('./model/PostModel');
+const PostService = require('./service/PostService');
 mongoose.connect('mongodb+srv://sudo93:sudo93@training.urq3yob.mongodb.net/users?appName=training')
 
 const app = express();
 
 app.locals.model = {
   users : UserModel,
+  posts : PostModel,
 }
 
 app.locals.services = {
   auth : new AuthService(app.locals.model),
+  posts : new PostService(app.locals.model)
 }
 
 // view engine setup
